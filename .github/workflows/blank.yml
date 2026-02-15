@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ختم القرآن يومياً</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>ختم القرآن يومياً</header>
+
+<section id="ayah-daily">
+<h2>آية اليوم</h2>
+<p id="daily-ayah">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+</section>
+
+<section id="random-message">
+<h2>رسالة من الله</h2>
+<p id="random-ayah"></p>
+</section>
+
+<section id="quran">
+<h2>القرآن</h2>
+<p>ستظهر هنا السور مع حفظ تقدم القراءة (سيتم ربط LocalStorage لاحقًا)</p>
+</section>
+
+<section id="ahadith">
+<h2>أحاديث نبويه</h2>
+<ul>
+<li>من صام رمضان إيمانًا واحتسابًا غفر له ما تقدم من ذنبه</li>
+<li>الدين النصيحة، قلنا لمن؟ للنبي، قلنا لمن؟ لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم</li>
+</ul>
+</section>
+
+<section id="questions">
+<h2>اسألنا</h2>
+<input type="text" id="user-question" placeholder="اكتب سؤالك هنا">
+<button onclick="getAnswer()">اعرض الجواب</button>
+<p id="answer"></p>
+</section>
+
+<section id="azkar">
+<h2>أذكار الصباح والمساء</h2>
+<ul>
+<li>أذكار الصباح: سبحان الله، الحمد لله، لا إله إلا الله، الله أكبر</li>
+<li>أذكار المساء: أعوذ بالله من الشيطان الرجيم، بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء</li>
+<li>مقولات الإمام علي: من لا يعرف قدر نفسه لا يعرف قدر الناس</li>
+</ul>
+</section>
+
+<section id="donate">
+<h2>دعم المطور والفقراء</h2>
+<button onclick="window.open('https://paypal.com/donate')">تبرع الآن</button>
+<p>50% للمطور و50% للمساعدة الفقراء</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html># This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# body {
+  background-color: #000;
+  color: #FFD700;
+  font-family: 'Traditional Arabic', serif;
+  margin:0;
+  padding:0;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  border-bottom: 2px solid #FFD700;
+}
+
+section {
+  padding: 20px;
+  border-bottom: 1px solid #FFD700;
+}
+
+button {
+  background-color: #FFD700;
+  color: #000;
+  border:none;
+  padding: 10px 20px;
+  cursor:pointer;
+  margin:10px 0;
+  font-weight:bold;
+  border-radius:5px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:5px;
+  border:none;
+}Controls when the workflow will run
+on:// الرسائل العشوائية
+const randomMessages = [
+    "تذكر أن مع العسر يسرا",
+    "كن لطيفا مع الآخرين",
+    "اقرأ القرآن يومياً ولو صفحة واحدة"
+];
+document.getElementById('random-ayah').innerText = randomMessages[Math.floor(Math.random()*randomMessages.length)];
+
+// إجابة جاهزة على الأسئلة
+function getAnswer() {
+    let question = document.getElementById('user-question').value;
+    let answer = "هذه إجابة جاهزة على سؤالك: توكل على الله واهتم بالقراءة اليومية";
+    document.getElementById('answer').innerText = answer;
+}
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
